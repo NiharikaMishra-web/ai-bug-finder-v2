@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Bug Finder</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #1e90ff; /* Blue background */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .card {
+            background-color: #ffffff;
+            padding: 40px 50px;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .card h1 {
+            color: #333;
+            margin: 10px 0;
+        }
+        .card p.description {
+            color: #555;
+            margin-bottom: 30px;
+            font-size: 16px;
+            text-align: center;
+        }
+        input[type="file"] {
+            margin-bottom: 25px;
+        }
+        input[type="submit"] {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        input[type="submit"]:hover {
+            background-color: #45a049;
+        }
+        p.message {
+            margin-top: 20px;
+            font-weight: bold;
+            font-size: 16px;
+            color: #d9534f; /* Red for bugs */
+        }
+        p.no-bugs {
+            margin-top: 20px;
+            font-weight: bold;
+            font-size: 16px;
+            color: #5cb85c; /* Green for no bugs */
+        }
+        .emoji {
+            font-size: 50px;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <!-- Emoji / Icon -->
+        <div class="emoji">🤖</div>
+
+        <!-- Title -->
+        <h1>AI Bug Finder</h1>
+
+        <!-- Description -->
+        <p class="description">Upload your Python file to detect common bugs</p>
+
+        <!-- File upload form -->
+        <form action="/" method="POST" enctype="multipart/form-data">
+            <input type="file" name="file" required>
+            <input type="submit" value="Upload">
+        </form>
+
+        <!-- Result message -->
+        {% if message %}
+            {% if "No obvious bugs" in message %}
+                <p class="no-bugs">{{ message }}</p>
+            {% else %}
+                <p class="message">{{ message }}</p>
+            {% endif %}
+        {% endif %}
+    </div>
+</body>
+</html>
+
